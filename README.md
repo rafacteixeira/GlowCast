@@ -10,13 +10,23 @@ drives it continuously via IOHIDManager and runs at login. Unplug/replug auto-re
 
 ## Install
 
+1. Download `GlowCast-….zip` from the [latest release](https://github.com/rafacteixeira/GlowCast/releases/latest)
+   and open it to unzip.
+2. Drag **GlowCast** to your Applications folder and open it.
+3. Click the `mic.fill` icon in the menu bar to pick colors, mode and brightness, and to turn on
+   **Launch at login**.
+
+Releases are signed and notarized by Apple, and run on Apple silicon and Intel Macs with macOS 13+.
+
+This is a fork of [marekadvocate/GlowCast](https://github.com/marekadvocate/GlowCast), which created
+the app. It adds the original QuadCast S, separate upper and lower colors, and a color picker.
+
+### Build it yourself
+
 ```bash
 bash Scripts/make_app.sh
-open build/GlowCast.app          # or: cp -R build/GlowCast.app /Applications/ && open /Applications/GlowCast.app
+open build/GlowCast.app
 ```
-
-A `mic.fill` icon appears in the menu bar. Click it to pick color, mode, brightness, save
-presets, and toggle **Launch at login**.
 
 ## How it works
 
@@ -35,9 +45,10 @@ presets, and toggle **Launch at login**.
 ## Develop
 
 ```bash
-swift test     # 40 unit tests: RGBColor, packets for both mics, Animator, Settings, zones
+bash Scripts/test.sh   # unit tests; also works without Xcode
 swift build    # build the executable
 bash Scripts/make_app.sh   # bundle + ad-hoc sign GlowCast.app
+Scripts/release.sh 1.2 "What changed"   # sign, notarize and publish a release
 ```
 
 ## Screenshots

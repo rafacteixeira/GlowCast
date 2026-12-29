@@ -17,8 +17,11 @@ if [ -z "${SDKROOT:-}" ] && [[ "$DEV" == *CommandLineTools* ]] \
 fi
 
 echo "==> building release"
-swift build -c release --package-path "$ROOT"
-BIN="$ROOT/.build/release/GlowCast"
+# UNIVERSAL=1 builds for both Apple silicon and Intel.
+FLAGS=(-c release --package-path "$ROOT")
+if [ "${UNIVERSAL:-0}" = 1 ]; then FLAGS+=(--arch arm64 --arch x86_64); fi
+swift build "${FLAGS[@]}"
+BIN="$(swift build "${FLAGS[@]}" --show-bin-path)/GlowCast"
 
 echo "==> assembling $APP"
 rm -rf "$APP"
