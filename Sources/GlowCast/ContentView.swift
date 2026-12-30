@@ -104,6 +104,8 @@ struct ContentView: View {
             ControlsSection(colorBinding: colorBinding)
                 .environmentObject(model)
 
+            MicSectionIfPresent(status: model.micStatus, audio: model.micAudio)
+
             Divider().opacity(0.5)
 
             FooterSection()
@@ -624,7 +626,7 @@ private struct FooterSection: View {
 
 // MARK: - Reusable section label
 
-private struct SectionLabel: View {
+struct SectionLabel: View {
     let title: String
     let icon: String
 

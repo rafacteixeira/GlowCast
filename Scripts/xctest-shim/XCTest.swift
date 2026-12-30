@@ -20,6 +20,9 @@ public func XCTAssertNotEqual<T: Equatable>(_ a: T, _ b: T, _ m: String = "", fi
 public func XCTAssertTrue(_ a: Bool, _ m: String = "", file: StaticString = #filePath, line: UInt = #line) {
     record(a, "not true", m, file, line)
 }
+public func XCTAssertFalse(_ a: Bool, _ m: String = "", file: StaticString = #filePath, line: UInt = #line) {
+    record(!a, "not false", m, file, line)
+}
 public func XCTAssertNil<T>(_ a: T?, _ m: String = "", file: StaticString = #filePath, line: UInt = #line) {
     record(a == nil, "not nil", m, file, line)
 }

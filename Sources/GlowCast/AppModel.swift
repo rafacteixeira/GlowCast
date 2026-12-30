@@ -13,6 +13,9 @@ final class AppModel: ObservableObject {
     @Published var needsPermission = false
     @Published var deviceConnected = false
 
+    let micStatus = MicStatusMonitor()
+    let micAudio = MicAudioControls()
+
     private let store: SettingsStore
     private let hid = HIDDevice()
     private let quadCastS = QuadCastSDevice()
@@ -28,6 +31,8 @@ final class AppModel: ObservableObject {
 
         hid.start()
         engine.start()
+        micStatus.start()
+        micAudio.start()
     }
 
     /// Shows whichever mic is connected; otherwise the first problem worth reporting.

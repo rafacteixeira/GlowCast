@@ -19,7 +19,8 @@ drives it continuously via IOHIDManager and runs at login. Unplug/replug auto-re
 Releases are signed and notarized by Apple, and run on Apple silicon and Intel Macs with macOS 13+.
 
 This is a fork of [marekadvocate/GlowCast](https://github.com/marekadvocate/GlowCast), which created
-the app. It adds the original QuadCast S, separate upper and lower colors, and a color picker.
+the app. It adds the original QuadCast S, separate upper and lower colors, a color picker, and the
+QuadCast S's pickup direction, mute state and volumes.
 
 ### Build it yourself
 
@@ -40,6 +41,9 @@ open build/GlowCast.app
 - The original QuadCast S (`0951:171f`) has two color zones (upper/lower) and a different
   protocol. macOS attaches no HID driver to its lighting interface, so GlowCast sends feature
   reports through IOUSBHost, at ~18 Hz. Tapping the mic to mute turns its lights off.
+- The QuadCast S reports its back knob (`05 11 <0-3>`) and tap-to-mute (`05 10 <0 muted, 1 live>`)
+  as input reports, only when they change, so GlowCast shows them after the first touch. The knob
+  can't be set from the Mac, and the gain dial reports nothing. The volumes come from Core Audio.
 - Animations are produced in software (the device exposes only solid mode).
 
 ## Develop
