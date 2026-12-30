@@ -104,7 +104,7 @@ struct ContentView: View {
             ControlsSection(colorBinding: colorBinding)
                 .environmentObject(model)
 
-            MicSectionIfPresent(status: model.micStatus, audio: model.micAudio)
+            MicSectionIfPresent(status: model.micStatus, audio: model.micAudio, level: model.micLevel)
 
             Divider().opacity(0.5)
 

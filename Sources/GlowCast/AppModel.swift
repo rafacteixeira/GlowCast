@@ -15,6 +15,7 @@ final class AppModel: ObservableObject {
 
     let micStatus = MicStatusMonitor()
     let micAudio = MicAudioControls()
+    let micLevel = MicLevelMonitor()
 
     private let store: SettingsStore
     private let hid = HIDDevice()

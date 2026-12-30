@@ -20,7 +20,7 @@ Releases are signed and notarized by Apple, and run on Apple silicon and Intel M
 
 This is a fork of [marekadvocate/GlowCast](https://github.com/marekadvocate/GlowCast), which created
 the app. It adds the original QuadCast S, separate upper and lower colors, a color picker, and the
-QuadCast S's pickup direction, mute state and volumes.
+QuadCast S's pickup direction, mute state, volumes and a level meter.
 
 ### Build it yourself
 
@@ -44,6 +44,8 @@ open build/GlowCast.app
 - The QuadCast S reports its back knob (`05 11 <0-3>`) and tap-to-mute (`05 10 <0 muted, 1 live>`)
   as input reports, only when they change, so GlowCast shows them after the first touch. The knob
   can't be set from the Mac, and the gain dial reports nothing. The volumes come from Core Audio.
+- The level meter shows the gain dial's effect instead. It needs microphone permission, listens only
+  while the menu is open, and never records.
 - Animations are produced in software (the device exposes only solid mode).
 
 ## Develop

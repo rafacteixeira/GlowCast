@@ -5,11 +5,12 @@ import GlowCastCore
 struct MicSectionIfPresent: View {
     let status: MicStatusMonitor
     @ObservedObject var audio: MicAudioControls
+    let level: MicLevelMonitor
 
     var body: some View {
         if !audio.levels.isEmpty {
             Divider().opacity(0.5)
-            MicSection(status: status, audio: audio)
+            MicSection(status: status, audio: audio, level: level)
         }
     }
 }
@@ -18,9 +19,10 @@ struct MicSectionIfPresent: View {
 struct MicSection: View {
     @ObservedObject var status: MicStatusMonitor
     @ObservedObject var audio: MicAudioControls
+    let level: MicLevelMonitor
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 7) {
             SectionLabel(title: "Microphone", icon: "mic")
             row("Direction", icon: "dot.radiowaves.left.and.right",
                 value: status.pattern?.displayName ?? "Turn the back knob to show")
@@ -28,6 +30,9 @@ struct MicSection: View {
             row("Sound", icon: isMuted == true ? "mic.slash.fill" : "mic.fill", value: muteText,
                 color: isMuted == true ? .red : .secondary)
                 .help("Tap the top of the mic to mute or unmute")
+
+            LevelRow(level: level)
+                .background(WindowVisibility { level.show(deviceUID: $0 ? audio.microphoneUID : nil) })
 
             volume(.microphone, "Mic volume", icon: "mic")
             volume(.headphones, "Headphone volume", icon: "headphones")
@@ -86,6 +91,55 @@ struct MicSection: View {
             }
             .font(.caption)
             .foregroundStyle(.secondary)
+        }
+    }
+}
+
+/// How loud the mic is right now. The gain dial can't be read, but its effect shows here.
+private struct LevelRow: View {
+    @ObservedObject var level: MicLevelMonitor
+
+    var body: some View {
+        HStack {
+            Image(systemName: "waveform").frame(width: 14)
+            Text("Level")
+            if level.access == .authorized {
+                GeometryReader { geo in
+                    Capsule().fill(.quaternary)
+                    Capsule().fill(color).frame(width: geo.size.width * level.meter.fraction)
+                }
+                .frame(height: 6)
+                Text(label)
+                    .foregroundStyle(level.meter.zone == .loud ? .red : .secondary)
+                    .frame(width: 62, alignment: .trailing)
+            } else {
+                Spacer()
+                Button(level.access == .notDetermined ? "Show level…" : "Allow in System Settings…") {
+                    level.requestAccess()
+                }
+                .controlSize(.small)
+            }
+        }
+        .font(.caption)
+        .foregroundStyle(.secondary)
+        .help("Speak normally and turn the dial under the mic until this says Good")
+        .accessibilityElement(children: .combine)
+    }
+
+    private var label: String {
+        switch level.meter.zone {
+        case .silent: return "No sound"
+        case .quiet: return "Too quiet"
+        case .good: return "Good"
+        case .loud: return "Too loud"
+        }
+    }
+
+    private var color: Color {
+        switch level.meter.zone {
+        case .silent, .quiet: return .yellow
+        case .good: return .green
+        case .loud: return .red
         }
     }
 }

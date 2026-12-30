@@ -52,11 +52,16 @@ final class MicAudioControls: ObservableObject {
         refresh()
     }
 
+    /// Identifies the recording side of the mic to AVFoundation.
+    var microphoneUID: String? {
+        devices[.microphone].map { Self.string(kAudioDevicePropertyDeviceUID, $0) }
+    }
+
     // MARK: - Reading
 
     private func findDevices() {
         let mics = Self.allDevices().filter {
-            QuadCastSProtocol.isAudioDevice(modelUID: Self.modelUID($0))
+            QuadCastSProtocol.isAudioDevice(modelUID: Self.string(kAudioDevicePropertyModelUID, $0))
         }
         devices = [:]
         for control in Control.allCases {
@@ -118,8 +123,8 @@ final class MicAudioControls: ObservableObject {
         return ids
     }
 
-    private static func modelUID(_ device: AudioObjectID) -> String {
-        var a = address(kAudioDevicePropertyModelUID), size = UInt32(MemoryLayout<CFString?>.size)
+    private static func string(_ selector: AudioObjectPropertySelector, _ device: AudioObjectID) -> String {
+        var a = address(selector), size = UInt32(MemoryLayout<CFString?>.size)
         var uid: Unmanaged<CFString>?
         guard AudioObjectGetPropertyData(device, &a, 0, nil, &size, &uid) == noErr else { return "" }
         return uid?.takeRetainedValue() as String? ?? ""

@@ -31,7 +31,7 @@ plist CFBundleShortVersionString "$VERSION"
 plist CFBundleVersion "$(git rev-list --count HEAD)"
 cp LICENSE "$APP/Contents/Resources/LICENSE"
 
-codesign --force --options runtime --timestamp --sign "$IDENTITY" "$APP"
+codesign --force --options runtime --timestamp --entitlements Scripts/GlowCast.entitlements --sign "$IDENTITY" "$APP"
 codesign --verify --deep --strict "$APP" || fail "the signature check failed"
 
 rm -f "$ZIP"

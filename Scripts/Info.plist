@@ -12,5 +12,7 @@
     <key>LSMinimumSystemVersion</key><string>13.0</string>
     <key>LSUIElement</key><true/>
     <key>CFBundleIconFile</key><string>AppIcon</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>GlowCast shows how loud your mic is while its menu is open. It never records or saves sound.</string>
 </dict>
 </plist>
